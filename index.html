@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b12">
+  <title>HIGHWAY RUSH — Dodge. Drive. Dominate.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <canvas id="game-canvas" aria-label="Highway Rush racing game"></canvas>
+    <div class="vignette"></div>
+
+    <section id="menu-screen" class="screen screen-menu active">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="Highway Rush home"><span class="mark">HR</span> HIGHWAY <b>RUSH</b></a>
+        <button id="sound-toggle" class="icon-button" aria-label="Toggle sound" title="Toggle sound">♫ <span>SOUND ON</span></button>
+      </header>
+      <div class="menu-content">
+        <p class="eyebrow"><span class="live-dot"></span> THE OPEN ROAD IS YOURS</p>
+        <h1 class="game-title">HIGHWAY<br><span>RUSH</span></h1>
+        <p class="tagline">DODGE. DRIVE. DOMINATE.</p>
+        <div class="menu-actions">
+          <button id="play-button" class="button button-primary"><span>▶</span> START YOUR ENGINE</button>
+          <div class="button-row">
+            <button id="garage-button" class="button button-glass">CAR GARAGE <span>↗</span></button>
+            <button id="how-button" class="button button-glass">HOW TO PLAY <span>↗</span></button>
+          </div>
+          <div class="button-row secondary-row">
+            <button id="settings-button" class="text-button">SETTINGS</button>
+            <span class="button-divider"></span>
+            <button id="scores-button" class="text-button">HIGH SCORES</button>
+          </div>
+        </div>
+      </div>
+      <aside class="menu-record glass-panel">
+        <span class="record-icon">♛</span><span class="record-copy">PERSONAL BEST<strong id="menu-best">000000</strong></span>
+        <span class="record-label">KEEP<br>CLIMBING</span>
+      </aside>
+      <footer class="menu-footer"><span>HIGHWAY RUSH <i>ARCADE SERIES</i></span><span>BUILT FOR THE BOLD <b>◆</b></span></footer>
+    </section>
+
+    <section id="garage-screen" class="screen modal-screen">
+      <div class="modal-card garage-card">
+        <button class="close-button" data-go="menu-screen" aria-label="Back to menu">×</button>
+        <p class="eyebrow">YOUR NEXT RIDE</p><h2>THE GARAGE</h2>
+        <div class="garage-preview"><canvas id="car-preview" width="420" height="230"></canvas></div>
+        <div class="car-details">
+          <div><p class="eyebrow" id="car-class">STARTER CLASS</p><h3 id="car-name">Streetline</h3></div>
+          <div class="car-price" id="car-price">FREE</div>
+        </div>
+        <p class="car-description" id="car-description"></p>
+        <div class="stats"><div><span>TOP SPEED</span><div class="stat-track"><i id="speed-stat"></i></div></div><div><span>HANDLING</span><div class="stat-track"><i id="handling-stat"></i></div></div></div>
+        <div id="car-list" class="car-list" aria-label="Available cars"></div>
+        <button id="select-car" class="button button-primary full-button">SELECT THIS CAR</button>
+        <p class="garage-wallet">◈ <span id="garage-coins">0</span> CREDITS <small>Earn credits on every run</small></p>
+      </div>
+    </section>
+
+    <section id="how-screen" class="screen modal-screen">
+      <div class="modal-card info-card">
+        <button class="close-button" data-go="menu-screen" aria-label="Back to menu">×</button>
+        <p class="eyebrow">THE ROAD RULES</p><h2>HOW TO PLAY</h2>
+        <p class="modal-intro">Keep your wheels moving, collect credits, and make every overtake count. The longer you last, the faster the highway gets.</p>
+        <div class="instruction-grid">
+          <div class="instruction"><kbd>←</kbd><kbd>→</kbd><span>Steer between lanes</span></div>
+          <div class="instruction"><kbd>↑</kbd><kbd>↓</kbd><span>Accelerate / brake</span></div>
+          <div class="instruction"><kbd>SPACE</kbd><span>Pause or resume</span></div>
+          <div class="instruction"><kbd>ESC</kbd><span>Pause the race</span></div>
+        </div>
+        <div class="tip-box"><b>POWER-UP TIP</b><span>Grab the glowing pickups for a shield, coin magnet, speed boost, or bonus credits.</span></div>
+        <button class="button button-primary full-button" data-go="menu-screen">GOT IT — LET'S RIDE</button>
+      </div>
+    </section>
+
+    <section id="settings-screen" class="screen modal-screen">
+      <div class="modal-card info-card">
+        <button class="close-button" data-go="menu-screen" aria-label="Back to menu">×</button>
+        <p class="eyebrow">MAKE IT YOURS</p><h2>SETTINGS</h2>
+        <label class="setting-row"><span><b>MASTER VOLUME</b><small>Game sounds and engine</small></span><input id="volume-setting" type="range" min="0" max="1" step="0.05"></label>
+        <label class="setting-row"><span><b>SOUND EFFECTS</b><small>Engine, pickups and impacts</small></span><input id="sfx-setting" type="checkbox"></label>
+        <label class="setting-row"><span><b>MUSIC</b><small>Ambient race soundtrack</small></span><input id="music-setting" type="checkbox"></label>
+        <label class="setting-row"><span><b>DIFFICULTY</b><small>Traffic intensity and pace</small></span><select id="difficulty-setting"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
+        <label class="setting-row"><span><b>GRAPHICS</b><small>Visual detail and particles</small></span><select id="graphics-setting"><option value="high">High</option><option value="low">Performance</option></select></label>
+        <button id="reset-data" class="danger-button">RESET ALL GAME DATA</button>
+        <button class="button button-primary full-button" data-go="menu-screen">SAVE &amp; RETURN</button>
+      </div>
+    </section>
+
+    <section id="scores-screen" class="screen modal-screen">
+      <div class="modal-card info-card score-card">
+        <button class="close-button" data-go="menu-screen" aria-label="Back to menu">×</button>
+        <p class="eyebrow">LEGENDS OF THE HIGHWAY</p><h2>HALL OF FAME</h2>
+        <div id="score-list" class="score-list"></div>
+        <button class="button button-primary full-button" data-go="menu-screen">BACK TO THE MENU</button>
+      </div>
+    </section>
+
+    <section id="race-screen" class="screen race-screen">
+      <header class="race-hud">
+        <div class="hud-brand"><span class="mark">HR</span><span>HIGHWAY<br><b>RUSH</b></span></div>
+        <div class="hud-stat"><span>SCORE</span><strong id="hud-score">000000</strong></div>
+        <div class="hud-stat"><span>DISTANCE</span><strong><i id="hud-distance">0.0</i><small> KM</small></strong></div>
+        <div class="hud-stat"><span>CREDITS</span><strong>◈ <i id="hud-coins">0</i></strong></div>
+        <div class="hud-stat best-stat"><span>BEST</span><strong id="hud-best">000000</strong></div>
+        <button id="pause-button" class="pause-button" aria-label="Pause game">Ⅱ</button>
+      </header>
+      <div class="speed-panel glass-panel"><span class="speed-label">KM/H</span><strong id="hud-speed">000</strong><div class="speed-meter"><i id="speed-meter-fill"></i></div></div>
+      <div id="powerup-indicators" class="powerup-indicators"></div>
+      <div class="race-hint">← → STEER <span>•</span> ↑ ACCELERATE</div>
+      <div class="touch-controls">
+        <div class="touch-steer"><button data-control="left" aria-label="Steer left">←</button><button data-control="right" aria-label="Steer right">→</button></div>
+        <div class="touch-pedals"><button data-control="brake" aria-label="Brake">−</button><button data-control="accelerate" aria-label="Accelerate">+</button></div>
+      </div>
+    </section>
+
+    <section id="pause-screen" class="screen overlay-screen">
+      <div class="overlay-card">
+        <p class="eyebrow">TAKE A BREATHER</p><h2>RACE PAUSED</h2><p>Your run is saved when you finish.</p>
+        <button id="resume-button" class="button button-primary full-button">▶ &nbsp; RESUME RACE</button>
+        <button id="restart-button" class="button button-glass full-button">RESTART RUN</button>
+        <button id="pause-menu-button" class="text-button full-button">RETURN TO MAIN MENU</button>
+        <button id="pause-sound" class="text-button full-button">SOUND: ON</button>
+      </div>
+    </section>
+
+    <section id="gameover-screen" class="screen overlay-screen">
+      <div class="overlay-card gameover-card">
+        <p class="eyebrow">THAT'S A WRAP</p><h2>GAME <span>OVER</span></h2>
+        <p id="new-record" class="new-record">★ NEW PERSONAL BEST ★</p>
+        <div class="final-score"><span>FINAL SCORE</span><strong id="final-score">0</strong></div>
+        <div class="result-grid"><div><span>DISTANCE</span><b id="final-distance">0.0 KM</b></div><div><span>CREDITS EARNED</span><b id="final-coins">0</b></div><div><span>OVERTAKES</span><b id="final-overtakes">0</b></div><div><span>BEST SCORE</span><b id="final-best">0</b></div></div>
+        <button id="again-button" class="button button-primary full-button">↻ &nbsp; RACE AGAIN</button>
+        <button id="gameover-menu-button" class="button button-glass full-button">MAIN MENU</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
